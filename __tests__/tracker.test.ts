@@ -193,5 +193,8 @@ describe('tracker', () => {
     expect(replayed.seq).toBe(s.seq);
     expect(replayed.segment).toBe(1);
     expect(replayed.pausedMs).toBe(26_000);
+
+    // A point that failed to save leaves a gap; new points must not reuse the numbers after it.
+    expect(replayTracker('motorbike', T0, kept.toSpliced(2, 1)).seq).toBe(s.seq);
   });
 });

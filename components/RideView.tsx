@@ -161,7 +161,7 @@ export function RideView({ id, mode }: { id: string; mode: 'summary' | 'details'
 
           <View style={styles.grid}>
             <Tile accent={colors.text} style={styles.cell}>
-              <Stat label="Moving time" value={formatDuration(ride.durationSeconds)} />
+              <Stat label="Ride time" value={formatDuration(ride.durationSeconds)} />
             </Tile>
             <Tile accent={ELEVATION_COLOR} style={styles.cell}>
               <Stat label="Elevation gain" value={elevation.value} unit={elevation.unit} />

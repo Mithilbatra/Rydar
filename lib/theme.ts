@@ -35,7 +35,6 @@ export const fonts = {
 } as const;
 
 export const type = StyleSheet.create({
-  hero: { fontFamily: fonts.black, fontSize: 96, lineHeight: 100, color: colors.text, letterSpacing: -1 },
   title: {
     fontFamily: fonts.black,
     fontSize: 38,
@@ -51,7 +50,6 @@ export const type = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
-  number: { fontFamily: fonts.display, fontSize: 28, color: colors.text, fontVariant: ['tabular-nums'] },
   label: {
     fontFamily: fonts.semibold,
     fontSize: 13,

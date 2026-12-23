@@ -107,7 +107,7 @@ export default function Profile() {
           <Stat label="Rides" value={String(all.count)} />
         </Tile>
         <Tile accent={colors.text} style={styles.cell}>
-          <Stat label="Moving time" value={formatDurationShort(all.durationSeconds)} />
+          <Stat label="Ride time" value={formatDurationShort(all.durationSeconds)} />
         </Tile>
         <Tile accent="#6FA8FF" style={styles.cell}>
           <Stat label="Climbed" value={elevation.value} unit={elevation.unit} />

@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { AuthScreen, BRAND_GRADIENT } from '@/components/AuthScreen';
+import { AuthScreen } from '@/components/AuthScreen';
 import { GradientButton } from '@/components/GradientButton';
 import { TextField } from '@/components/TextField';
 import { useAuth } from '@/hooks/useAuth';
@@ -35,10 +35,10 @@ export default function SignUp() {
     return (
       <AuthScreen title="Check your inbox" subtitle={`We sent a confirmation link to ${email.trim()}.`}>
         <View style={styles.done}>
-          <Ionicons name="mail-unread-outline" size={36} color={BRAND_GRADIENT[0]} />
+          <Ionicons name="mail-unread-outline" size={36} color={colors.race} />
           <Text style={type.body}>Open the link on this phone or any device, then come back and sign in.</Text>
         </View>
-        <GradientButton label="Back to sign in" gradient={BRAND_GRADIENT} onPress={() => router.back()} />
+        <GradientButton label="Back to sign in" onPress={() => router.back()} />
       </AuthScreen>
     );
   }
@@ -78,7 +78,7 @@ export default function SignUp() {
         {error && <Text style={styles.error}>{error}</Text>}
       </View>
       <View style={styles.actions}>
-        <GradientButton label="Create account" gradient={BRAND_GRADIENT} onPress={submit} loading={busy} />
+        <GradientButton label="Create account" onPress={submit} loading={busy} />
         <GradientButton label="I already have an account" variant="ghost" onPress={() => router.back()} />
       </View>
     </AuthScreen>

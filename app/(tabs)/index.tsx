@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -19,7 +19,7 @@ import { useRides } from '@/hooks/useRides';
 import { useSettings } from '@/hooks/useSettings';
 import { ACTIVITIES } from '@/lib/activities';
 import { colors, fonts, radius, space, type } from '@/lib/theme';
-import { deleteRide, finishInterruptedRide, getInterruptedRide } from '@/services/rides';
+import { deleteRide, finishInterruptedRide, getInterruptedRide, onRidesChanged } from '@/services/rides';
 import type { RideListItem } from '@/types';
 import { fmtDistance, formatDurationShort } from '@/utils/format';
 import { dailyDistance, inRange, percentChange, previousWeek, startOfWeek, totals } from '@/utils/stats';
@@ -48,6 +48,7 @@ export default function Home() {
       getInterruptedRide().then(setInterrupted);
     }, []),
   );
+  useEffect(() => onRidesChanged(() => getInterruptedRide().then(setInterrupted)), []);
 
   const activity = settings.lastActivity;
   const { accent, label } = ACTIVITIES[activity];
@@ -71,10 +72,7 @@ export default function Home() {
       {
         text: 'Discard',
         style: 'destructive',
-        onPress: async () => {
-          await deleteRide(id);
-          setInterrupted(null);
-        },
+        onPress: () => deleteRide(id),
       },
     ]);
 
@@ -152,7 +150,7 @@ export default function Home() {
             </View>
             <View style={styles.weekSide}>
               <Text style={styles.sideValue}>{formatDurationShort(thisWeek.durationSeconds)}</Text>
-              <Text style={type.caption}>moving</Text>
+              <Text style={type.caption}>ride time</Text>
             </View>
           </View>
           <Bars values={dailyDistance(own, now)} labels={DAY_LABELS} color={accent} highlight={today} height={64} />

@@ -50,7 +50,7 @@ export default function Track() {
   // Until the ride exists this screen has no controls and back is blocked, so a failed start must lead out.
   const failedToStart = (e: unknown) =>
     Alert.alert('Could not start the ride', e instanceof Error ? e.message : String(e), [
-      { text: 'OK', onPress: () => router.back() },
+      { text: 'OK', onPress: () => router.dismissTo('/') }, // a link can open this screen with nothing to go back to
     ]);
 
   useEffect(() => {
@@ -196,7 +196,8 @@ export default function Track() {
           </Tile>
         </View>
 
-        {tracker.gpsError && <Text style={styles.gpsError}>GPS problem: {tracker.gpsError}</Text>}
+        {tracker.gpsError && <Text style={styles.problem}>GPS problem: {tracker.gpsError}</Text>}
+        {tracker.saveError && <Text style={styles.problem}>Part of this route was not saved: {tracker.saveError}</Text>}
 
         <View style={styles.controls}>
           {stopping || !state ? (
@@ -288,7 +289,7 @@ const styles = StyleSheet.create({
   speedSide: { paddingBottom: space.lg, gap: space.sm },
   speedUnit: { fontFamily: fonts.displayItalic, fontSize: 22, color: colors.textDim, letterSpacing: 1.5, textTransform: 'uppercase' },
   tiles: { flexDirection: 'row', gap: space.md },
-  gpsError: { color: colors.warning, fontSize: 13, textAlign: 'center' },
+  problem: { color: colors.warning, fontSize: 13, textAlign: 'center' },
   controls: { flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'flex-start', paddingTop: space.xs },
   controlWrap: { alignItems: 'center', gap: 8 },
   control: { width: CONTROL_SIZE, height: CONTROL_SIZE, borderRadius: CONTROL_SIZE / 2, overflow: 'hidden' },

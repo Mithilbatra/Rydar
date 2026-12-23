@@ -130,7 +130,8 @@ export async function finishInterruptedRide(id: string) {
   const ride = await getRide(id);
   if (!ride) return;
   const points = await getWaypoints(id);
-  const endedAt = points.at(-1)?.timestamp ?? ride.startedAt;
+  // The only point can be a cached fix from just before the start; the cloud refuses a ride that ends before it starts.
+  const endedAt = Math.max(ride.startedAt, points.at(-1)?.timestamp ?? 0);
   const state = stopTracker(replayTracker(ride.activityType, ride.startedAt, points), endedAt);
   await finishRide(id, summarize(state, endedAt), endedAt);
 }

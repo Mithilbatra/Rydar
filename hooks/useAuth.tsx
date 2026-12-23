@@ -1,10 +1,10 @@
 import type { Session } from '@supabase/supabase-js';
 import Storage from 'expo-sqlite/kv-store';
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
-import { AppState } from 'react-native';
+import { Alert, AppState } from 'react-native';
 
 import { supabase } from '@/lib/supabase';
-import { pullRemoteRides, syncPendingRides } from '@/services/sync';
+import { claimRides, pullRemoteRides, releaseRides, syncPendingRides } from '@/services/sync';
 
 const GUEST_KEY = 'guest';
 const NOT_CONFIGURED = 'Accounts are off: add your Supabase keys to .env (see README).';
@@ -41,9 +41,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const userId = session?.user.id;
   useEffect(() => {
     if (!userId) return;
-    pullRemoteRides()
-      .then(syncPendingRides)
-      .catch(() => {}); // offline: rides stay queued and sync on the next start
+    const start = () =>
+      pullRemoteRides()
+        .then(syncPendingRides)
+        .catch(() => {}); // offline: rides stay queued and sync on the next start
+    if (claimRides(userId)) {
+      start();
+    } else {
+      Alert.alert(
+        'This phone has rides from another account',
+        'To use your account here, those rides are deleted from this phone. Any that are not backed up yet are lost.',
+        [
+          { text: 'Cancel', style: 'cancel', onPress: () => supabase?.auth.signOut({ scope: 'local' }) },
+          { text: 'Delete them', style: 'destructive', onPress: () => releaseRides().then(start) },
+        ],
+      );
+    }
     // iOS keeps the app alive for days, so also retry whenever it comes back to the foreground.
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') syncPendingRides().catch(() => {});
@@ -76,6 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: error?.message ?? null, needsConfirmation: !error && !data.session };
     },
     async signOut() {
+      await syncPendingRides().catch(() => {}); // last chance: another account may use this phone next
       await supabase?.auth.signOut();
       setGuest(false);
     },

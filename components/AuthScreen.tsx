@@ -7,8 +7,6 @@ import { Chequered } from '@/components/Chequered';
 import { ACTIVITIES } from '@/lib/activities';
 import { colors, fonts, space } from '@/lib/theme';
 
-export const BRAND_GRADIENT = ['#FF4B3A', colors.race] as const;
-
 /** Shared backdrop and layout for the sign-in and sign-up screens: a racing livery across the top. */
 export function AuthScreen({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   const insets = useSafeAreaInsets();
