@@ -1,32 +1,8 @@
 -- Rydar ride tracker schema. Paste into Supabase → SQL Editor → Run. Safe to run once on a new project.
 
--- Profile row per account, created automatically on sign-up.
-create table public.users (
-  id uuid primary key references auth.users (id) on delete cascade,
-  display_name text,
-  created_at timestamptz not null default now()
-);
-
-create function public.handle_new_user()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $$
-begin
-  insert into public.users (id) values (new.id) on conflict do nothing;
-  return new;
-end;
-$$;
-
-create trigger on_auth_user_created
-  after insert on auth.users
-  for each row execute function public.handle_new_user();
-
 -- Ride ids are UUIDs made on the phone, so a retried upload is an upsert, never a duplicate.
 create table public.rides (
   id uuid primary key,
-  -- References auth.users (not public.users) so accounts made before the trigger existed still work.
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   activity_type text not null check (activity_type in ('bicycle', 'motorbike')),
   started_at timestamptz not null,
@@ -58,14 +34,8 @@ create table public.waypoints (
 );
 
 -- Row level security: the publishable key ships inside the app, so these policies are what protect the data.
-alter table public.users enable row level security;
 alter table public.rides enable row level security;
 alter table public.waypoints enable row level security;
-
-create policy "users: read own" on public.users
-  for select to authenticated using (id = (select auth.uid()));
-create policy "users: update own" on public.users
-  for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
 
 create policy "rides: owner full access" on public.rides
   for all to authenticated

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, type } from '@/lib/theme';
 
-const SIZES = { sm: 22, md: 30, lg: 44, xl: 72 } as const;
+const SIZES = { sm: 22, md: 30, lg: 44 } as const;
 
 /** A label over a big number with a small unit next to it. */
 export function Stat({
@@ -11,22 +11,20 @@ export function Stat({
   unit,
   size = 'md',
   color = colors.text,
-  align = 'left',
 }: {
   label: string;
   value: string;
   unit?: string;
   size?: keyof typeof SIZES;
   color?: string;
-  align?: 'left' | 'center';
 }) {
   const fontSize = SIZES[size];
   return (
-    <View style={align === 'center' && styles.center} accessible accessibilityLabel={`${label}: ${value} ${unit ?? ''}`}>
+    <View accessible accessibilityLabel={`${label}: ${value} ${unit ?? ''}`}>
       <Text style={type.label}>{label}</Text>
       <View style={styles.row}>
         <Text
-          style={[styles.value, { fontSize, lineHeight: fontSize * 1.08, color }, size === 'xl' && styles.italic]}
+          style={[styles.value, { fontSize, lineHeight: fontSize * 1.08, color }]}
           numberOfLines={1}
           adjustsFontSizeToFit>
           {value}
@@ -38,9 +36,7 @@ export function Stat({
 }
 
 const styles = StyleSheet.create({
-  center: { alignItems: 'center' },
   row: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
   value: { fontFamily: fonts.displayItalic, fontVariant: ['tabular-nums'] },
-  italic: { fontFamily: fonts.black },
   unit: { fontFamily: fonts.semibold, color: colors.textDim, letterSpacing: 0.5 },
 });

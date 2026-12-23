@@ -40,7 +40,9 @@ export default function SettingsScreen() {
       const n = await syncPendingRides();
       setSyncMessage(n > 0 ? `Uploaded ${n} ${n === 1 ? 'ride' : 'rides'}.` : 'Everything is up to date.');
     } catch (e) {
-      setSyncMessage(`Could not sync: ${e instanceof Error ? e.message : 'no connection'}. Rides stay on this phone.`);
+      // Supabase errors carry a code when the server refused, and none when it was never reached.
+      const { code, message } = e as { code?: string; message?: string };
+      setSyncMessage(`Could not sync: ${code ? message : 'no connection'}. Rides stay on this phone.`);
     }
     setSyncing(false);
     refresh();

@@ -32,12 +32,12 @@ Taken on the Android emulator with a simulated ride, so the map is Google Maps. 
 - **Live ride:** dark full-screen map with a neon route, a race-dash HUD (shift-light bar, huge speed readout, ride time, distance, avg, top speed, climb), Pause/Resume, and **press-and-hold to finish** (no accidental stops from a bump or a glove). Top speed turns purple the moment it beats your record for that activity. The screen stays awake.
 - **Lean angle:** an on-board style graphic of the rider tilting over an arc, with the live angle (L/R) and the ride's max. Max lean is saved with the ride and kept as a personal record per activity.
 - **Bicycle / motorbike:** each ride stores its activity type. GPS spike filtering uses a different plausible top speed for each (100 km/h for a bicycle, 350 km/h for a motorbike). Records are always kept per activity, so a motorbike top speed never shows up as a cycling record. The app's accent colour follows the activity: fluo yellow for bicycle, MotoGP red for motorbike.
-- **Ride summary:** route map with start and finish markers, distance, moving time, avg and max speed, elevation gain, speed and elevation charts, record badges, public/private toggle, Save or Discard.
+- **Ride summary:** route map with start and finish markers, distance, ride time, avg and max speed, elevation gain, speed and elevation charts, record badges, public/private toggle, Save or Discard.
 - **History:** rides grouped by month, each with a small drawing of its route, filterable by activity.
 - **Profile:** all-time totals, this week and this month compared with the last, the last 12 weeks as bars, week streak, and personal records per activity.
 - **Settings:** race number for your number plate, km or miles, default ride visibility, account, sync status with a "Sync now" button.
 - **Offline first:** every GPS point is written to SQLite as it arrives. If the app is killed mid-ride, Home offers to **Resume, Finish or Discard** it. Rides wait in a queue and upload when there is a connection.
-- **Accounts:** email/password through Supabase Auth, or **ride as a guest** with no account and no backend at all.
+- **Accounts:** email/password through Supabase Auth, or **ride as a guest** with no account and no backend at all. A phone holds one account's rides at a time: signing in with another account asks before it deletes them from the phone.
 
 ## Stack
 
@@ -72,7 +72,7 @@ services/rides.ts        SQLite reads/writes, upload queue, pull from Supabase
 lib/                     db (SQLite schema), supabase client, theme, activity config
 utils/                   geo (haversine, climb), format (units, time), polyline (encode/decode), stats
 types/                   shared TypeScript types
-supabase/schema.sql      tables, row level security, sign-up trigger
+supabase/schema.sql      tables, row level security
 __tests__/               Jest tests for the tracker and utils
 docs/screenshots/        README images
 ```

@@ -3,7 +3,7 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { AuthScreen, BRAND_GRADIENT } from '@/components/AuthScreen';
+import { AuthScreen } from '@/components/AuthScreen';
 import { GradientButton } from '@/components/GradientButton';
 import { TextField } from '@/components/TextField';
 import { useAuth } from '@/hooks/useAuth';
@@ -62,7 +62,7 @@ export default function Login() {
         {error && <Text style={styles.error}>{error}</Text>}
       </View>
       <View style={styles.actions}>
-        <GradientButton label="Sign in" gradient={BRAND_GRADIENT} onPress={submit} loading={busy} disabled={!configured} />
+        <GradientButton label="Sign in" onPress={submit} loading={busy} disabled={!configured} />
         <GradientButton
           label="Ride as guest"
           variant="ghost"

@@ -28,6 +28,8 @@ export function useRideTracker() {
   const [state, setState] = useState<TrackerState | null>(null);
   const [phase, setPhase] = useState<TrackerPhase>('starting');
   const [gpsError, setGpsError] = useState<string | null>(null);
+  // Stays up for the rest of the ride: the lost points do not come back.
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now);
 
   const stateRef = useRef<TrackerState | null>(null);
@@ -75,7 +77,7 @@ export function useRideTracker() {
     if (kept) {
       writesRef.current = writesRef.current
         .then(() => addWaypoint(rideId, kept))
-        .catch((e) => console.warn('Could not save GPS point', e));
+        .catch((e) => setSaveError(e instanceof Error ? e.message : String(e)));
     }
     setGpsError(null);
   }
@@ -121,7 +123,7 @@ export function useRideTracker() {
   async function recover(rideId: string) {
     if (!(await allowed())) return;
     const ride = await getRide(rideId);
-    if (!ride) return;
+    if (!ride) throw new Error('This ride no longer exists.');
     const points = await getWaypoints(rideId);
     const replayed = replayTracker(ride.activityType, ride.startedAt, points);
     rideIdRef.current = rideId;
@@ -166,6 +168,7 @@ export function useRideTracker() {
     state,
     phase,
     gpsError,
+    saveError,
     elapsedSeconds: state ? activeSeconds(state, now) : 0,
     currentSpeedMs: fresh && state ? state.currentSpeedMs : 0,
     begin,

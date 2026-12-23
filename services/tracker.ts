@@ -213,7 +213,8 @@ export function replayTracker(activity: ActivityType, startedAt: number, points:
       if (s.last) s = resumeTracker(pauseTracker(s, s.last.timestamp), p.timestamp);
       s = { ...s, segment: p.segment };
     }
-    s = applyFix(s, { ...p, accuracy: null }).state;
+    // Keep the saved number: after a point that failed to save, counting again would reuse one and lose a new point.
+    s = applyFix({ ...s, seq: p.seq }, { ...p, accuracy: null }).state;
   }
   return s;
 }
