@@ -190,3 +190,7 @@ Change `ios.bundleIdentifier` / `android.package` in `app.json` to your own befo
 5. Allow location "While Using the App", mount the phone, and ride with Rydar on screen.
 
 That costs nothing. You only pay once you want TestFlight or the App Store (Apple's US$99 per year).
+
+## Licence
+
+[MIT](LICENSE). Built by [Mithil Batra](https://github.com/Mithilbatra).
